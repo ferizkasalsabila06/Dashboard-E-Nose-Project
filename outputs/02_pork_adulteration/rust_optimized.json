@@ -1,0 +1,19 @@
+{
+  "dataset_id": "02_pork_adulteration",
+  "samples": 60,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 4.7653,
+  "rust_ms": 0.0045,
+  "speedup": 1060.13,
+  "stats": {
+    "min": -2.696760,
+    "max": 7.506945,
+    "mean": 2.010108,
+    "std": 2.894084,
+    "rms": 3.523671,
+    "energy": 744.975343,
+    "auc": 165.003472,
+    "peak_time_s": 26.0000,
+    "snr_db": -10.64
+  }
+}

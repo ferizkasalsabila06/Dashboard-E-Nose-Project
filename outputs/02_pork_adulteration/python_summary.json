@@ -1,0 +1,32 @@
+{
+  "dataset_id": "02_pork_adulteration",
+  "title": "2. Pork Adulteration",
+  "trial": "S050_1",
+  "channel": "S5_MQ7",
+  "samples": 60,
+  "fs_hz": 1.0,
+  "processing_method": "Despiking MAD + Moving Average FIR untuk menghaluskan step kuantisasi ADC 10-bit kasar.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 4.7653,
+  "features": {
+    "peak": 8.0,
+    "time_to_peak_s": 27.0,
+    "auc": 169.1111,
+    "max_slope": 3.0,
+    "energy": 783.2963,
+    "rms": 3.6132,
+    "snr_db": -10.27
+  },
+  "diagnostics_summary": {
+    "spike_count": 11,
+    "hold_pct": 23.73,
+    "saturation_count": 0,
+    "quantization_step": 1.0,
+    "dt_cv": 0.0
+  }
+}

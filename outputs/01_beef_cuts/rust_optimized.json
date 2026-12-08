@@ -1,0 +1,19 @@
+{
+  "dataset_id": "01_beef_cuts",
+  "samples": 2220,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 1.2669,
+  "rust_ms": 0.1127,
+  "speedup": 11.24,
+  "stats": {
+    "min": -6.274765,
+    "max": 0.698994,
+    "mean": -3.837020,
+    "std": 1.085337,
+    "rms": 3.987566,
+    "energy": 35299.508021,
+    "auc": 512208.889757,
+    "peak_time_s": 35040.0000,
+    "snr_db": 16.33
+  }
+}

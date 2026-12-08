@@ -1,0 +1,55 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9D4F8E2A-7B1C-4E53-A102-8C7D6F5E4A3B}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>run_dashboard.py</StartupFile>
+    <SearchPath>.</SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>sps_enose_project</Name>
+    <RootNamespace>sps_enose_project</RootNamespace>
+    <InterpreterId>Global|PythonCore|3.11</InterpreterId>
+    <IsWindowsApplication>True</IsWindowsApplication>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="run_dashboard.py" />
+    <Compile Include="scripts\prepare_datasets.py" />
+    <Compile Include="scripts\run_pipeline.py" />
+    <Compile Include="backend\__init__.py" />
+    <Compile Include="backend\dataset_loader.py" />
+    <Compile Include="backend\dsp_python.py" />
+    <Compile Include="backend\dsp_rust.py" />
+    <Compile Include="backend\server.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="backend\" />
+    <Folder Include="data\" />
+    <Folder Include="exports_grafik\" />
+    <Folder Include="frontend\" />
+    <Folder Include="outputs\" />
+    <Folder Include="rust_dsp\" />
+    <Folder Include="rust_optimizer\" />
+    <Folder Include="scripts\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="frontend\index.html" />
+    <Content Include="frontend\styles.css" />
+    <Content Include="frontend\app.js" />
+    <Content Include="README.md" />
+    <Content Include="start_dashboard.bat" />
+  </ItemGroup>
+  <ItemGroup>
+    <InterpreterReference Include="Global|PythonCore|3.11" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

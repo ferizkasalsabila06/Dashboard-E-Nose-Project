@@ -1,0 +1,32 @@
+{
+  "dataset_id": "08_fruit_vegetable",
+  "title": "8. Fruit/Vegetable Quality",
+  "trial": "Fru_Apple",
+  "channel": "MQ135_Gas",
+  "samples": 450,
+  "fs_hz": 0.010982,
+  "processing_method": "Resampling Seragam (Δt tak seragam -> grid seragam) + Baseline + Lowpass untuk fusi kanal Gas & NIR.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.8348,
+  "features": {
+    "peak": 0.0364,
+    "time_to_peak_s": 28319.702,
+    "auc": 305.4839,
+    "max_slope": 0.00026,
+    "energy": 0.0424,
+    "rms": 0.0097,
+    "snr_db": 22.82
+  },
+  "diagnostics_summary": {
+    "spike_count": 68,
+    "hold_pct": 50.78,
+    "saturation_count": 3,
+    "quantization_step": 0.002,
+    "dt_cv": 8.4455
+  }
+}

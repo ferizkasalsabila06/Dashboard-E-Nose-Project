@@ -1,0 +1,32 @@
+{
+  "dataset_id": "03_nh3_h2_mixture",
+  "title": "3. NH3/H2 Mixture",
+  "trial": "Mix11_NH3_75_H2_75",
+  "channel": "S8",
+  "samples": 1501,
+  "fs_hz": 10.0,
+  "processing_method": "Baseline Correction + Butterworth Lowpass + Kompensasi Dinamik (dx/dt) untuk respons pulsa campuran gas.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.3508,
+  "features": {
+    "peak": 33.1753,
+    "time_to_peak_s": 38.5,
+    "auc": 4529.0989,
+    "max_slope": 31.63984,
+    "energy": 1408587.3944,
+    "rms": 30.6338,
+    "snr_db": 44.3
+  },
+  "diagnostics_summary": {
+    "spike_count": 35,
+    "hold_pct": 16.33,
+    "saturation_count": 162,
+    "quantization_step": 0.002,
+    "dt_cv": 0.0
+  }
+}

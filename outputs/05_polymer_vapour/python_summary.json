@@ -1,0 +1,32 @@
+{
+  "dataset_id": "05_polymer_vapour",
+  "title": "5. Polymer Vapour Array",
+  "trial": "IDA_1",
+  "channel": "S2",
+  "samples": 3800,
+  "fs_hz": 1.0,
+  "processing_method": "Linear Detrend + Butterworth Bandpass Zero-Phase untuk mengekstrak siklus paparan-pembersihan berulang.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.3291,
+  "features": {
+    "peak": 6446.6549,
+    "time_to_peak_s": 2881.0,
+    "auc": 1270642.2995,
+    "max_slope": 2458.29661,
+    "energy": 2078894914.0256,
+    "rms": 739.6469,
+    "snr_db": -10.97
+  },
+  "diagnostics_summary": {
+    "spike_count": 81,
+    "hold_pct": 0.55,
+    "saturation_count": 0,
+    "quantization_step": 2.04,
+    "dt_cv": 0.0
+  }
+}

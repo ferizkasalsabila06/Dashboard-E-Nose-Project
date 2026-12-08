@@ -1,0 +1,32 @@
+{
+  "dataset_id": "04_mixed_explosives",
+  "title": "4. Mixed Explosives",
+  "trial": "Exp_003_POS",
+  "channel": "S3",
+  "samples": 300,
+  "fs_hz": 10.0,
+  "processing_method": "Butterworth Lowpass Zero-Phase + Kompensasi Dinamik invers orde-1 untuk mempertajam transien cepat.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.1644,
+  "features": {
+    "peak": 22.8436,
+    "time_to_peak_s": 6.2,
+    "auc": 233.8646,
+    "max_slope": 36.67939,
+    "energy": 29178.6779,
+    "rms": 9.8622,
+    "snr_db": 15.14
+  },
+  "diagnostics_summary": {
+    "spike_count": 42,
+    "hold_pct": 30.77,
+    "saturation_count": 0,
+    "quantization_step": 1.0,
+    "dt_cv": 0.0
+  }
+}

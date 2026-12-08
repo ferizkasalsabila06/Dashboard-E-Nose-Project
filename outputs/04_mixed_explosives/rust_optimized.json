@@ -1,0 +1,19 @@
+{
+  "dataset_id": "04_mixed_explosives",
+  "samples": 300,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 1.1644,
+  "rust_ms": 0.0128,
+  "speedup": 90.90,
+  "stats": {
+    "min": -7.828962,
+    "max": 22.659661,
+    "mean": 7.061474,
+    "std": 6.859097,
+    "rms": 9.844371,
+    "energy": 29073.491233,
+    "auc": 233.350420,
+    "peak_time_s": 6.2000,
+    "snr_db": 14.87
+  }
+}

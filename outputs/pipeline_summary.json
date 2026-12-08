@@ -1,0 +1,410 @@
+[
+  {
+    "dataset_id": "01_beef_cuts",
+    "title": "1. Beef Cuts Spoilage",
+    "trial": "1.Inside-Outside",
+    "channel": "MQ135",
+    "samples": 2220,
+    "fs_hz": 0.016667,
+    "processing_method": "Baseline Initial Mean + Butterworth Lowpass Zero-Phase (filtfilt) untuk meredam derau lebar pita pada tren pembusukan.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.2669,
+    "features": {
+      "peak": -6.3141,
+      "time_to_peak_s": 35040.0,
+      "auc": 512217.2653,
+      "max_slope": 0.00678,
+      "energy": 35307.5656,
+      "rms": 3.988,
+      "snr_db": 16.51
+    },
+    "diagnostics_summary": {
+      "spike_count": 185,
+      "hold_pct": 21.14,
+      "saturation_count": 2,
+      "quantization_step": 0.04,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "01_beef_cuts",
+      "samples": 2220,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.2669,
+      "rust_ms": 0.1127,
+      "speedup": 11.24,
+      "stats": {
+        "min": -6.274765,
+        "max": 0.698994,
+        "mean": -3.83702,
+        "std": 1.085337,
+        "rms": 3.987566,
+        "energy": 35299.508021,
+        "auc": 512208.889757,
+        "peak_time_s": 35040.0,
+        "snr_db": 16.33
+      }
+    }
+  },
+  {
+    "dataset_id": "02_pork_adulteration",
+    "title": "2. Pork Adulteration",
+    "trial": "S050_1",
+    "channel": "S5_MQ7",
+    "samples": 60,
+    "fs_hz": 1.0,
+    "processing_method": "Despiking MAD + Moving Average FIR untuk menghaluskan step kuantisasi ADC 10-bit kasar.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 4.7653,
+    "features": {
+      "peak": 8.0,
+      "time_to_peak_s": 27.0,
+      "auc": 169.1111,
+      "max_slope": 3.0,
+      "energy": 783.2963,
+      "rms": 3.6132,
+      "snr_db": -10.27
+    },
+    "diagnostics_summary": {
+      "spike_count": 11,
+      "hold_pct": 23.73,
+      "saturation_count": 0,
+      "quantization_step": 1.0,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "02_pork_adulteration",
+      "samples": 60,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 4.7653,
+      "rust_ms": 0.0045,
+      "speedup": 1060.13,
+      "stats": {
+        "min": -2.69676,
+        "max": 7.506945,
+        "mean": 2.010108,
+        "std": 2.894084,
+        "rms": 3.523671,
+        "energy": 744.975343,
+        "auc": 165.003472,
+        "peak_time_s": 26.0,
+        "snr_db": -10.64
+      }
+    }
+  },
+  {
+    "dataset_id": "03_nh3_h2_mixture",
+    "title": "3. NH3/H2 Mixture",
+    "trial": "Mix11_NH3_75_H2_75",
+    "channel": "S8",
+    "samples": 1501,
+    "fs_hz": 10.0,
+    "processing_method": "Baseline Correction + Butterworth Lowpass + Kompensasi Dinamik (dx/dt) untuk respons pulsa campuran gas.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.3508,
+    "features": {
+      "peak": 33.1753,
+      "time_to_peak_s": 38.5,
+      "auc": 4529.0989,
+      "max_slope": 31.63984,
+      "energy": 1408587.3944,
+      "rms": 30.6338,
+      "snr_db": 44.3
+    },
+    "diagnostics_summary": {
+      "spike_count": 35,
+      "hold_pct": 16.33,
+      "saturation_count": 162,
+      "quantization_step": 0.002,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "03_nh3_h2_mixture",
+      "samples": 1501,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.3508,
+      "rust_ms": 0.0644,
+      "speedup": 20.99,
+      "stats": {
+        "min": -32.949788,
+        "max": 33.100465,
+        "mean": -16.511479,
+        "std": 25.80096,
+        "rms": 30.631985,
+        "energy": 1408416.046403,
+        "auc": 4528.747676,
+        "peak_time_s": 38.4,
+        "snr_db": 44.05
+      }
+    }
+  },
+  {
+    "dataset_id": "04_mixed_explosives",
+    "title": "4. Mixed Explosives",
+    "trial": "Exp_003_POS",
+    "channel": "S3",
+    "samples": 300,
+    "fs_hz": 10.0,
+    "processing_method": "Butterworth Lowpass Zero-Phase + Kompensasi Dinamik invers orde-1 untuk mempertajam transien cepat.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.1644,
+    "features": {
+      "peak": 22.8436,
+      "time_to_peak_s": 6.2,
+      "auc": 233.8646,
+      "max_slope": 36.67939,
+      "energy": 29178.6779,
+      "rms": 9.8622,
+      "snr_db": 15.14
+    },
+    "diagnostics_summary": {
+      "spike_count": 42,
+      "hold_pct": 30.77,
+      "saturation_count": 0,
+      "quantization_step": 1.0,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "04_mixed_explosives",
+      "samples": 300,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.1644,
+      "rust_ms": 0.0128,
+      "speedup": 90.9,
+      "stats": {
+        "min": -7.828962,
+        "max": 22.659661,
+        "mean": 7.061474,
+        "std": 6.859097,
+        "rms": 9.844371,
+        "energy": 29073.491233,
+        "auc": 233.35042,
+        "peak_time_s": 6.2,
+        "snr_db": 14.87
+      }
+    }
+  },
+  {
+    "dataset_id": "05_polymer_vapour",
+    "title": "5. Polymer Vapour Array",
+    "trial": "IDA_1",
+    "channel": "S2",
+    "samples": 3800,
+    "fs_hz": 1.0,
+    "processing_method": "Linear Detrend + Butterworth Bandpass Zero-Phase untuk mengekstrak siklus paparan-pembersihan berulang.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.3291,
+    "features": {
+      "peak": 6446.6549,
+      "time_to_peak_s": 2881.0,
+      "auc": 1270642.2995,
+      "max_slope": 2458.29661,
+      "energy": 2078894914.0256,
+      "rms": 739.6469,
+      "snr_db": -10.97
+    },
+    "diagnostics_summary": {
+      "spike_count": 81,
+      "hold_pct": 0.55,
+      "saturation_count": 0,
+      "quantization_step": 2.04,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "05_polymer_vapour",
+      "samples": 3800,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.3291,
+      "rust_ms": 0.1743,
+      "speedup": 7.63,
+      "stats": {
+        "min": -5265.948345,
+        "max": 6254.958392,
+        "mean": -0.136433,
+        "std": 720.864257,
+        "rms": 720.86427,
+        "energy": 1974652122.471753,
+        "auc": 1243011.187753,
+        "peak_time_s": 2881.0,
+        "snr_db": -15.71
+      }
+    }
+  },
+  {
+    "dataset_id": "06_staircase_thermal",
+    "title": "6. Staircase Thermal OB",
+    "trial": "OB_01_Odor_01",
+    "channel": "S1_Response",
+    "samples": 450,
+    "fs_hz": 10.0,
+    "processing_method": "Butterworth Lowpass Zero-Phase (Blackman STFT) untuk mempertahankan undakan modulasi termal.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.1922,
+    "features": {
+      "peak": 0.4538,
+      "time_to_peak_s": 38.1,
+      "auc": 5.4062,
+      "max_slope": 1.11895,
+      "energy": 11.3524,
+      "rms": 0.1588,
+      "snr_db": 18.09
+    },
+    "diagnostics_summary": {
+      "spike_count": 2,
+      "hold_pct": 0.0,
+      "saturation_count": 0,
+      "quantization_step": 7.5e-05,
+      "dt_cv": 0.0
+    },
+    "rust": {
+      "dataset_id": "06_staircase_thermal",
+      "samples": 450,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.1922,
+      "rust_ms": 0.0173,
+      "speedup": 68.73,
+      "stats": {
+        "min": -0.001481,
+        "max": 0.429976,
+        "mean": 0.120108,
+        "std": 0.098203,
+        "rms": 0.155145,
+        "energy": 10.831425,
+        "auc": 5.401177,
+        "peak_time_s": 38.1,
+        "snr_db": 15.12
+      }
+    }
+  },
+  {
+    "dataset_id": "07_calibration_chemicals",
+    "title": "7. Calibration Chemicals",
+    "trial": "Batch1_NH3_1",
+    "channel": "MOS_10",
+    "samples": 1458,
+    "fs_hz": 1.0,
+    "processing_method": "Despiking Median+MAD + Baseline Correction + Lowpass untuk membersihkan spike/dropout, sample-and-hold, dan drift.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 99.5587,
+    "features": {
+      "peak": -587.7436,
+      "time_to_peak_s": 557.0,
+      "auc": 122029.2349,
+      "max_slope": 444280.79712,
+      "energy": 34487456.5708,
+      "rms": 153.7984,
+      "snr_db": 16.29
+    },
+    "diagnostics_summary": {
+      "spike_count": 60,
+      "hold_pct": 3.57,
+      "saturation_count": 0,
+      "quantization_step": 0.152,
+      "dt_cv": 0.0262
+    },
+    "rust": {
+      "dataset_id": "07_calibration_chemicals",
+      "samples": 1458,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 99.5587,
+      "rust_ms": 0.073,
+      "speedup": 1364.19,
+      "stats": {
+        "min": -581.254426,
+        "max": 43.736523,
+        "mean": -63.054662,
+        "std": 140.167207,
+        "rms": 153.696898,
+        "energy": 34441949.53778,
+        "auc": 121692.952704,
+        "peak_time_s": 557.0,
+        "snr_db": 16.2
+      }
+    }
+  },
+  {
+    "dataset_id": "08_fruit_vegetable",
+    "title": "8. Fruit/Vegetable Quality",
+    "trial": "Fru_Apple",
+    "channel": "MQ135_Gas",
+    "samples": 450,
+    "fs_hz": 0.010982,
+    "processing_method": "Resampling Seragam (Δt tak seragam -> grid seragam) + Baseline + Lowpass untuk fusi kanal Gas & NIR.",
+    "chart_types": [
+      "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+      "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+      "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+      "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+    ],
+    "python_ms": 1.8348,
+    "features": {
+      "peak": 0.0364,
+      "time_to_peak_s": 28319.702,
+      "auc": 305.4839,
+      "max_slope": 0.00026,
+      "energy": 0.0424,
+      "rms": 0.0097,
+      "snr_db": 22.82
+    },
+    "diagnostics_summary": {
+      "spike_count": 68,
+      "hold_pct": 50.78,
+      "saturation_count": 3,
+      "quantization_step": 0.002,
+      "dt_cv": 8.4455
+    },
+    "rust": {
+      "dataset_id": "08_fruit_vegetable",
+      "samples": 450,
+      "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+      "python_ms": 1.8348,
+      "rust_ms": 0.014,
+      "speedup": 131.06,
+      "stats": {
+        "min": -0.022521,
+        "max": 0.034211,
+        "mean": -0.002057,
+        "std": 0.00926,
+        "rms": 0.009486,
+        "energy": 0.040493,
+        "auc": 300.513367,
+        "peak_time_s": 28410.7617,
+        "snr_db": 17.85
+      }
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "dataset_id": "07_calibration_chemicals",
+  "title": "7. Calibration Chemicals",
+  "trial": "Batch1_NH3_1",
+  "channel": "MOS_10",
+  "samples": 1458,
+  "fs_hz": 1.0,
+  "processing_method": "Despiking Median+MAD + Baseline Correction + Lowpass untuk membersihkan spike/dropout, sample-and-hold, dan drift.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 99.5587,
+  "features": {
+    "peak": -587.7436,
+    "time_to_peak_s": 557.0,
+    "auc": 122029.2349,
+    "max_slope": 444280.79712,
+    "energy": 34487456.5708,
+    "rms": 153.7984,
+    "snr_db": 16.29
+  },
+  "diagnostics_summary": {
+    "spike_count": 60,
+    "hold_pct": 3.57,
+    "saturation_count": 0,
+    "quantization_step": 0.152,
+    "dt_cv": 0.0262
+  }
+}

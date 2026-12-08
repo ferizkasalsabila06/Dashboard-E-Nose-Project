@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPS E-Nose Signal Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">SPS</div>
+            <div>
+                <h1>E-Nose Signal Lab — Pengolahan Sinyal 8 Dataset</h1>
+                <p class="subtitle">Data Mentah &rarr; Python DSP &rarr; Optimasi Rust &rarr; Visualisasi &amp; Export PNG</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button id="exportAllBtn" class="btn-primary">Simpan Semua Grafik (PNG)</button>
+            <div class="engine-pill" id="rustBadge">
+                <span class="dot"></span>
+                <span id="rustBadgeText">Checking Engine...</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="tab-datasets" role="tab">1. Daftar 8 Dataset</button>
+        <button class="tab-btn" data-tab="tab-lab" role="tab">2. Ruang Pengolahan &amp; Grafik</button>
+        <button class="tab-btn" data-tab="tab-exports" role="tab">3. File CSV/JSON &amp; Export PNG</button>
+    </nav>
+
+    <!-- TAB 1: DAFTAR 8 DATASET -->
+    <section id="tab-datasets" class="tab-panel active">
+        <div class="panel-intro">
+            <h2>Pilih Salah Satu dari 8 Dataset E-Nose</h2>
+            <p>Klik kartu dataset mana pun untuk memuat datanya dan membuka <strong>2. Ruang Pengolahan &amp; Grafik</strong>.</p>
+        </div>
+        <div class="dataset-grid" id="datasetGrid"></div>
+    </section>
+
+    <!-- TAB 2: RUANG PENGOLAHAN & GRAFIK -->
+    <section id="tab-lab" class="tab-panel">
+        <section class="method-banner">
+            <div class="method-box">
+                <span class="method-tag">Jenis Pengolahan &amp; Optimasi Aktif</span>
+                <p id="methodText">Memuat metode pengolahan...</p>
+            </div>
+            <div class="method-box">
+                <span class="method-tag alt">Ringkasan Output Tersimpan</span>
+                <p id="outputPathsText"><code>outputs/&lt;dataset&gt;/</code> siap diproses</p>
+            </div>
+        </section>
+
+        <section class="controls-panel">
+            <div class="controls-grid">
+                <label class="ctrl">
+                    <span>Dataset Aktif</span>
+                    <select id="datasetSelect"></select>
+                </label>
+                <label class="ctrl">
+                    <span>Trial / Sampel</span>
+                    <select id="trialSelect"></select>
+                </label>
+                <label class="ctrl">
+                    <span>Kanal Sensor</span>
+                    <select id="channelSelect"></select>
+                </label>
+                <label class="ctrl">
+                    <span>Metode Filter Python</span>
+                    <select id="filterSelect">
+                        <option value="lowpass">Butterworth Lowpass</option>
+                        <option value="highpass">Butterworth Highpass</option>
+                        <option value="bandpass">Butterworth Bandpass</option>
+                        <option value="moving_avg">Moving Average (FIR)</option>
+                    </select>
+                </label>
+                <label class="ctrl">
+                    <span>Mode Optimasi Rust</span>
+                    <select id="rustModeSelect">
+                        <option value="mad_binomial">MAD Despike + Binomial Smooth</option>
+                        <option value="mad_only">MAD Despike Only</option>
+                        <option value="binomial_only">Binomial Smooth Only</option>
+                        <option value="passthrough">Passthrough (Tanpa Optimasi)</option>
+                    </select>
+                </label>
+                <label class="ctrl">
+                    <span>Koreksi Baseline</span>
+                    <select id="baselineSelect">
+                        <option value="initial_mean">Initial Window Mean</option>
+                        <option value="linear_detrend">Linear Detrend</option>
+                        <option value="poly2_drift">Polynomial Drift (Deg-2)</option>
+                        <option value="none">None (Raw Offset)</option>
+                    </select>
+                </label>
+                <label class="ctrl">
+                    <span>Cutoff: <strong id="cutoffVal">0.0020</strong> Hz</span>
+                    <input type="range" id="cutoffSlider" min="0.0005" max="0.5" step="0.0005" value="0.002" />
+                </label>
+                <label class="ctrl">
+                    <span>Window FFT/STFT</span>
+                    <select id="windowSelect">
+                        <option value="hann">Hann</option>
+                        <option value="hamming">Hamming</option>
+                        <option value="blackman">Blackman</option>
+                        <option value="rect">Rectangular</option>
+                    </select>
+                </label>
+                <div class="ctrl toggles">
+                    <span>Opsi Tambahan</span>
+                    <div class="toggle-row">
+                        <label class="chk"><input type="checkbox" id="zeroPhaseChk" checked /> Zero-phase <code>filtfilt</code></label>
+                        <label class="chk"><input type="checkbox" id="causalOverlayChk" /> Overlay Kausal</label>
+                        <label class="chk"><input type="checkbox" id="despikeChk" /> Despike MAD</label>
+                        <label class="chk"><input type="checkbox" id="dynCompChk" /> Kompensasi Dinamik</label>
+                        <label class="chk"><input type="checkbox" id="resampleChk" /> Resample &Delta;t</label>
+                        <label class="chk"><input type="checkbox" id="rustOverlayChk" checked /> Overlay Rust Optimized</label>
+                    </div>
+                </div>
+                <div class="ctrl btn-wrap">
+                    <button id="resetBtn" class="btn-secondary">Preset Rekomendasi</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="kpi-strip" id="kpiStrip"></section>
+
+        <main class="dashboard-grid">
+            <article class="card span-2">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge" id="mainChartBadge">Jenis Grafik: Domain Waktu</span>
+                        <h2 id="mainChartTitle">1. Perbandingan Sinyal Raw vs Python DSP vs Hasil Optimasi Rust</h2>
+                        <p class="card-sub" id="mainChartSub">Sinyal mentah, koreksi baseline, dan hasil olahan Python/Rust.</p>
+                    </div>
+                    <div class="head-right">
+                        <div class="seg-btns">
+                            <button class="seg active" data-mainmode="time">Domain Waktu</button>
+                            <button class="seg" data-mainmode="onset">Turunan &amp; Onset</button>
+                            <button class="seg" data-mainmode="channels">Perbandingan Kanal</button>
+                        </div>
+                        <button class="btn-dl" data-export="mainCanvas" data-slug="01_grafik_utama_sinyal">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="legend-pills" id="mainLegend"></div>
+                <div class="canvas-wrap tall">
+                    <canvas id="mainCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Spektrum Frekuensi</span>
+                        <h2>2A. Spektrum Frekuensi (FFT / Welch PSD)</h2>
+                        <p class="card-sub">Perbandingan energi sebelum dan sesudah filter.</p>
+                    </div>
+                    <div class="head-right">
+                        <div class="seg-btns">
+                            <button class="seg active" data-spec="fft">FFT (dB)</button>
+                            <button class="seg" data-spec="psd">Welch PSD</button>
+                        </div>
+                        <button class="btn-dl" data-export="freqCanvas" data-slug="02_spektrum_frekuensi">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="freqCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Spektrogram STFT</span>
+                        <h2>2B. Spektrogram STFT</h2>
+                        <p class="card-sub">Perubahan frekuensi terhadap waktu (dB).</p>
+                    </div>
+                    <div class="head-right">
+                        <span class="badge-mono" id="stftRangeBadge">&mdash;</span>
+                        <button class="btn-dl" data-export="stftCanvas" data-slug="03_stft_spektrogram">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="stftCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Diagnostik Sinyal</span>
+                        <h2>3. Diagnostik Gangguan &amp; Interval Cuplik</h2>
+                        <p class="card-sub">Deteksi spike, hold, saturasi, dan interval &Delta;t.</p>
+                    </div>
+                    <div class="head-right">
+                        <div class="seg-btns">
+                            <button class="seg active" data-diag="artifacts">Spike / Hold / Sat</button>
+                            <button class="seg" data-diag="dt">Interval &Delta;t</button>
+                        </div>
+                        <button class="btn-dl" data-export="diagCanvas" data-slug="04_diagnostik_gangguan">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="diag-stats" id="diagStats"></div>
+                <div class="canvas-wrap short">
+                    <canvas id="diagCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Respons Filter &amp; Onset</span>
+                        <h2>4. Analisis Filter |H(f)| &amp; Deteksi Onset</h2>
+                        <p class="card-sub">Respons magnitudo, group delay, atau korelasi onset.</p>
+                    </div>
+                    <div class="head-right">
+                        <div class="seg-btns">
+                            <button class="seg active" data-filt="response">|H(f)| &amp; Delay</button>
+                            <button class="seg" data-filt="onset">Onset &amp; dx/dt</button>
+                        </div>
+                        <button class="btn-dl" data-export="filterRespCanvas" data-slug="05_analisis_filter_onset">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="filterRespCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Proyeksi PCA 2D</span>
+                        <h2>5A. Proyeksi Fitur 2D PCA &amp; Klaster</h2>
+                        <p class="card-sub">Pemisahan kelas/batch berdasarkan fitur DSP.</p>
+                    </div>
+                    <div class="head-right">
+                        <span class="badge-mono" id="pcaVarBadge">Var: &mdash;</span>
+                        <button class="btn-dl" data-export="pcaCanvas" data-slug="06_pca_klaster">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="pcaCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge" id="decisionChartType">Evaluasi Model</span>
+                        <h2 id="decisionTitle">5B. Evaluasi Model Dataset (Raw vs DSP)</h2>
+                        <p class="card-sub">Perbandingan skor sebelum dan sesudah DSP.</p>
+                    </div>
+                    <div class="head-right">
+                        <span class="badge-mono" id="decisionBadge">&mdash;</span>
+                        <button class="btn-dl" data-export="decisionCanvas" data-slug="07_evaluasi_keputusan">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="decisionCanvas"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Tabel Fitur</span>
+                        <h2>6A. Metrik Fitur Utama per Kanal</h2>
+                        <p class="card-sub">Peak, waktu puncak, AUC, slope maks, energi, dan SNR.</p>
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table id="featureTable">
+                        <thead>
+                            <tr>
+                                <th>Kanal</th>
+                                <th>Peak</th>
+                                <th>t_peak (s)</th>
+                                <th>AUC</th>
+                                <th>Max Slope</th>
+                                <th>Energi</th>
+                                <th>SNR (dB)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="chart-type-badge">Benchmark Kecepatan</span>
+                        <h2>6B. Benchmark Waktu: Python vs Rust</h2>
+                        <p class="card-sub">Perbandingan waktu eksekusi tahap pengolahan.</p>
+                    </div>
+                    <div class="head-right">
+                        <span class="badge-mono accent" id="speedupBadge">&mdash;</span>
+                        <button class="btn-dl" data-export="benchCanvas" data-slug="08_benchmark_python_vs_rust">Download Grafik (PNG)</button>
+                    </div>
+                </div>
+                <div class="bench-summary" id="benchSummary"></div>
+                <div class="canvas-wrap short">
+                    <canvas id="benchCanvas"></canvas>
+                </div>
+            </article>
+        </main>
+    </section>
+
+    <!-- TAB 3: FILE CSV/JSON & EXPORT PNG -->
+    <section id="tab-exports" class="tab-panel">
+        <div class="controls-panel">
+            <div class="controls-grid">
+                <label class="ctrl">
+                    <span>Dataset di Folder outputs/</span>
+                    <select id="exportDatasetSelect"></select>
+                </label>
+                <div class="ctrl btn-wrap">
+                    <button id="reloadExportsBtn" class="btn-secondary">Muat Ulang Preview &amp; PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <main class="dashboard-grid">
+            <article class="card">
+                <h2>Preview CSV Hasil Python (20 Baris Pertama)</h2>
+                <pre class="code-box" id="pyCsvPreview">Memuat...</pre>
+            </article>
+            <article class="card">
+                <h2>Preview CSV Hasil Optimasi Rust (20 Baris Pertama)</h2>
+                <pre class="code-box" id="ruCsvPreview">Memuat...</pre>
+            </article>
+            <article class="card">
+                <h2>Ringkasan JSON Python</h2>
+                <pre class="code-box" id="pyJsonPreview">Memuat...</pre>
+            </article>
+            <article class="card">
+                <h2>Ringkasan JSON Rust Optimizer</h2>
+                <pre class="code-box" id="ruJsonPreview">Memuat...</pre>
+            </article>
+            <article class="card span-2">
+                <h2>Daftar Grafik PNG Tersimpan di <code>exports_grafik/</code></h2>
+                <ul class="png-list" id="pngFileList"></ul>
+            </article>
+        </main>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+    <div class="tooltip" id="tooltip" hidden></div>
+    <script src="/app.js"></script>
+</body>
+</html>

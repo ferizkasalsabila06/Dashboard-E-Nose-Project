@@ -1,0 +1,19 @@
+{
+  "dataset_id": "07_calibration_chemicals",
+  "samples": 1458,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 99.5587,
+  "rust_ms": 0.0730,
+  "speedup": 1364.19,
+  "stats": {
+    "min": -581.254426,
+    "max": 43.736523,
+    "mean": -63.054662,
+    "std": 140.167207,
+    "rms": 153.696898,
+    "energy": 34441949.537780,
+    "auc": 121692.952704,
+    "peak_time_s": 557.0000,
+    "snr_db": 16.20
+  }
+}

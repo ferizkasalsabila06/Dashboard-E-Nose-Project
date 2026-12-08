@@ -1,0 +1,11 @@
+.vs/
+UpgradeLog*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+target/
+exports_grafik/*.png
+*.log
+.DS_Store
+Thumbs.db

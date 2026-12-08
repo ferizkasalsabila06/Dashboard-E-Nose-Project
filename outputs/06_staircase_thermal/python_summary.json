@@ -1,0 +1,32 @@
+{
+  "dataset_id": "06_staircase_thermal",
+  "title": "6. Staircase Thermal OB",
+  "trial": "OB_01_Odor_01",
+  "channel": "S1_Response",
+  "samples": 450,
+  "fs_hz": 10.0,
+  "processing_method": "Butterworth Lowpass Zero-Phase (Blackman STFT) untuk mempertahankan undakan modulasi termal.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.1922,
+  "features": {
+    "peak": 0.4538,
+    "time_to_peak_s": 38.1,
+    "auc": 5.4062,
+    "max_slope": 1.11895,
+    "energy": 11.3524,
+    "rms": 0.1588,
+    "snr_db": 18.09
+  },
+  "diagnostics_summary": {
+    "spike_count": 2,
+    "hold_pct": 0.0,
+    "saturation_count": 0,
+    "quantization_step": 7.5e-05,
+    "dt_cv": 0.0
+  }
+}

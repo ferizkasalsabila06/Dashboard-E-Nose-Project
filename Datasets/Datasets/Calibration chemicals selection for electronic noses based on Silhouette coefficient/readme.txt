@@ -1,0 +1,2 @@
+Here, we used a self-developed general purpose E-nose platform to analyze the chemical selection in calibration and measure the drift between different chemicals. The platform employs 41 gas sensors, including 37 distinct types of gas sensors and 4 environmental
+detection sensors to create a stable, automatic gas acquisition system.

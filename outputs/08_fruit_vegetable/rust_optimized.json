@@ -1,0 +1,19 @@
+{
+  "dataset_id": "08_fruit_vegetable",
+  "samples": 450,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 1.8348,
+  "rust_ms": 0.0140,
+  "speedup": 131.06,
+  "stats": {
+    "min": -0.022521,
+    "max": 0.034211,
+    "mean": -0.002057,
+    "std": 0.009260,
+    "rms": 0.009486,
+    "energy": 0.040493,
+    "auc": 300.513367,
+    "peak_time_s": 28410.7617,
+    "snr_db": 17.85
+  }
+}

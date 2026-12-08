@@ -1,0 +1,19 @@
+{
+  "dataset_id": "05_polymer_vapour",
+  "samples": 3800,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 1.3291,
+  "rust_ms": 0.1743,
+  "speedup": 7.63,
+  "stats": {
+    "min": -5265.948345,
+    "max": 6254.958392,
+    "mean": -0.136433,
+    "std": 720.864257,
+    "rms": 720.864270,
+    "energy": 1974652122.471753,
+    "auc": 1243011.187753,
+    "peak_time_s": 2881.0000,
+    "snr_db": -15.71
+  }
+}

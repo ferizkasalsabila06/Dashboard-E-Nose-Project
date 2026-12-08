@@ -1,0 +1,32 @@
+{
+  "dataset_id": "01_beef_cuts",
+  "title": "1. Beef Cuts Spoilage",
+  "trial": "1.Inside-Outside",
+  "channel": "MQ135",
+  "samples": 2220,
+  "fs_hz": 0.016667,
+  "processing_method": "Baseline Initial Mean + Butterworth Lowpass Zero-Phase (filtfilt) untuk meredam derau lebar pita pada tren pembusukan.",
+  "chart_types": [
+    "Line Chart Domain Waktu (Raw vs Python DSP vs Rust Optimized)",
+    "Spektrum Frekuensi FFT / Welch PSD & STFT Spektrogram",
+    "Grafik Diagnostik Kualitas Data & Proyeksi PCA/Keputusan",
+    "Bar Chart Perbandingan Waktu Eksekusi Python vs Rust"
+  ],
+  "python_ms": 1.2669,
+  "features": {
+    "peak": -6.3141,
+    "time_to_peak_s": 35040.0,
+    "auc": 512217.2653,
+    "max_slope": 0.00678,
+    "energy": 35307.5656,
+    "rms": 3.988,
+    "snr_db": 16.51
+  },
+  "diagnostics_summary": {
+    "spike_count": 185,
+    "hold_pct": 21.14,
+    "saturation_count": 2,
+    "quantization_step": 0.04,
+    "dt_cv": 0.0
+  }
+}

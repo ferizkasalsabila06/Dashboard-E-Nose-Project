@@ -1,0 +1,19 @@
+{
+  "dataset_id": "06_staircase_thermal",
+  "samples": 450,
+  "optimization_method": "Rust 5-tap MAD Despike + Binomial [1,4,6,4,1]/16 Zero-Phase Smoothing + Min-Max [0,1] Normalization",
+  "python_ms": 1.1922,
+  "rust_ms": 0.0173,
+  "speedup": 68.73,
+  "stats": {
+    "min": -0.001481,
+    "max": 0.429976,
+    "mean": 0.120108,
+    "std": 0.098203,
+    "rms": 0.155145,
+    "energy": 10.831425,
+    "auc": 5.401177,
+    "peak_time_s": 38.1000,
+    "snr_db": 15.12
+  }
+}
